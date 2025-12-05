@@ -1,0 +1,41 @@
+/* Base styles */
+.btn {
+  width: 5.5em;
+  height: 2.5em;
+  margin: 0.5em;
+  color: white; /* <-- text visible now */
+  border: 1px solid white;
+  border-radius: 0.625em;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transition: color 0.5s;
+}
+
+/* Hover color */
+.btn:hover {
+  color: black; /* text will be visible because hover effect is over the white background */
+}
+
+/* Animated overlay */
+.btn:after {
+  content: "";
+  background: white;
+  position: absolute;
+  z-index: -1;
+  left: -20%;
+  right: -20%;
+  top: 0;
+  bottom: 0;
+  transform: skewX(-45deg) scale(0, 1);
+  transition: all 0.5s;
+}
+
+/* Hover animation */
+.btn:hover:after {
+  transform: skewX(-45deg) scale(1, 1);
+  transition: all 0.5s;
+}
